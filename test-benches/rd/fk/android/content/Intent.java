@@ -1,0 +1,1 @@
+package android.content;public class Intent{public static final String ACTION_MAIN="main",CATEGORY_HOME="home";public String action,pkg,cmd="";public Intent(String a){action=a;}public Intent setPackage(String p){pkg=p;return this;}public Intent putExtra(String k,String v){cmd=k+"="+v;return this;}public Intent addCategory(String c){return this;}}

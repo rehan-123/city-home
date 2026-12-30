@@ -1,0 +1,2 @@
+#!/bin/bash
+echo '  inet 172.28.204.242/24 wlan0'

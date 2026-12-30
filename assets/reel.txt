@@ -1,0 +1,7 @@
+intro 0 240
+park 240 360
+leave 600 66
+drive 666 120
+wake 786 54
+dive 840 165
+bye 1005 102

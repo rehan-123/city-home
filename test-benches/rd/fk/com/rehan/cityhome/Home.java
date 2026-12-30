@@ -1,0 +1,2 @@
+package com.rehan.cityhome;import java.util.*;
+class Home extends android.content.Context{final android.content.SharedPreferences pf=new android.content.SharedPreferences();final android.os.Handler hd=new android.os.Handler();final Ui ui=new Ui();final Cc cc=new Cc();static List<String> said=Collections.synchronizedList(new ArrayList<String>());int drawn,loaded;void say(String s){said.add(s);}void rows(){drawn++;}void loadApps(){loaded++;}}

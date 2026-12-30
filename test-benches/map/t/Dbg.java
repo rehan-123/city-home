@@ -1,0 +1,3 @@
+package com.rehan.cityhome;
+import android.opengl.GLES20;import java.nio.*;
+public class Dbg{public static void main(String[] a)throws Exception{World w=Pic.make();System.out.println("init "+GLES20.glGetError());ByteBuffer b=ByteBuffer.allocateDirect(1280*720*4);GLES20.glClearColor(1,0,0,1);GLES20.glClear(0x4000);System.out.println("clear "+GLES20.glGetError());GLES20.glReadPixels(0,0,1280,720,GLES20.GL_RGBA,GLES20.GL_UNSIGNED_BYTE,b);System.out.println("read "+GLES20.glGetError()+" "+b.get(0)+" "+b.get(1));w.cam.wx=w.carX=Vt.wx(8.54);w.cam.wy=w.carY=Vt.wy(47.37);w.draw(.1f);System.out.println("draw "+GLES20.glGetError());}}

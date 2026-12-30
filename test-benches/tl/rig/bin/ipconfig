@@ -1,0 +1,2 @@
+#!/bin/bash
+[ -f /home/claude/tl/rig/hotspot ] && echo 172.28.204.9

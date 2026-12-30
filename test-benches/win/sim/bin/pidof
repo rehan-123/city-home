@@ -1,0 +1,2 @@
+#!/bin/bash
+[ -e /home/claude/win/sim/s/up/$1 ] && echo 4242

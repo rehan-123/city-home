@@ -1,0 +1,2 @@
+#!/bin/bash
+S=/home/claude/win/sim/s; case "$*" in "package com.rehan.cityhome") [ -e $S/ver ] && echo "    versionName=$(cat $S/ver)";; "package com.zjinnova.zlink") echo "    versionName=5.4.99";; wifi) echo "  mWifiApState 11";; usb) echo "  product_name=RMX5030";; esac

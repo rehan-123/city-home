@@ -1,0 +1,4 @@
+import com.rehan.cityhome.*;
+public class Seven{public static void main(String[] a)throws Exception{Shot s=new Shot();Ui u=new Ui();Shot.icons(u);u.time="1:40";u.go("cc");u.enter=1;String[][] q={{"4","Theme","Changes straight away",""},{"2","Brightness","Android's screen brightness","70%"},{"1","Dim at night","City Home only, 7 pm to 6 am",""},{"1","City icons","Off shows every app's own colours",""},{"1","Hide the factory dock in apps","Swipe up from the bottom to bring it back",""},{"2","App animations","Faster makes every app feel quicker","Fast"},{"3","Watch the start-up film","","6 seconds"}};
+  for(int i=0;i<7;i++){Ui.Row r=new Ui.Row("x"+i,Integer.parseInt(q[i][0]),q[i][1],q[i][2]).val(q[i][3]);r.on(i!=4);u.rows.add(r);}s.shot(u,"seven");
+  for(int i=0;i<7;i++){String h=u.at(i==1||i==5?1190:i==0?800:600,106+i*64+32);System.out.print(h+" ");}System.out.println();}}

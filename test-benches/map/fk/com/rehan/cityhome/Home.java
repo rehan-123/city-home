@@ -1,0 +1,3 @@
+package com.rehan.cityhome;import java.util.concurrent.*;
+class Home{boolean plot(){return pf.map;}static class Pf{boolean map=true;boolean getBoolean(String k,boolean d){return map;}}static class Hd{final BlockingQueue<Runnable> q=new LinkedBlockingQueue<>();void post(Runnable r){q.add(r);}}static class Rl{volatile float outline;}static class Sg{void kick(){}}
+ final Cover cover=new Cover(); Pf pf=new Pf();Hd hd=new Hd();Rl reel=new Rl();Sg stage=new Sg();java.io.File dir;int syncs;void sync(){syncs++;}Object getAssets(){return null;}java.io.File getFilesDir(){return dir;}android.graphics.Bitmap file(String n){return n.contains("cut")?android.graphics.Bitmap.createBitmap(1536,600,null):android.graphics.Bitmap.createBitmap(1024,512,null);}}

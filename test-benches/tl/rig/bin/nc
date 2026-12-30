@@ -1,0 +1,2 @@
+#!/bin/bash
+[ -f /home/claude/tl/rig/hotspot ] && case "$*" in *172.28.204.242*) exit 0;; esac; exit 1

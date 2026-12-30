@@ -1,0 +1,1 @@
+package android.opengl;public class EGLConfig{public android.graphics.SurfaceTexture t;}

@@ -1,0 +1,2 @@
+#!/bin/bash
+S=/home/claude/win/sim/s/prop; [ -n "$1" ] && { cat $S/$1 2>/dev/null; echo; } || for f in $S/*; do echo "[${f##*/}]: [$(cat $f)]"; done

@@ -1,0 +1,2 @@
+#!/bin/bash
+S=/home/claude/win/sim/s; [ -e $S/locked ] || printf %s "$2" > $S/prop/$1

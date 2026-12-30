@@ -1,0 +1,1 @@
+package android.graphics;public class SurfaceTexture{public volatile boolean dead;public int w,h;public void setDefaultBufferSize(int a,int b){w=a;h=b;}}

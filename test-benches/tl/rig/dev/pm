@@ -1,0 +1,2 @@
+#!/bin/bash
+[ "$1" = path ] && echo "package:/data/app/x/base.apk"

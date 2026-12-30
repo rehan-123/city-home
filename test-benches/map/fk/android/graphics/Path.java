@@ -1,0 +1,1 @@
+package android.graphics;public class Path{public enum Direction{CW}public void addRect(float a,float b,float c,float d,Direction e){}public void moveTo(float x,float y){}public void lineTo(float x,float y){}}

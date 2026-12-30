@@ -1,0 +1,2 @@
+#!/bin/bash
+S=/home/claude/win/sim/s; echo "cmd $*" >> $S/log; case "$1 $2" in "package set-home-activity") echo $3 > $S/home; echo Success;; "package resolve-activity") echo priority=0; cat $S/home;; esac

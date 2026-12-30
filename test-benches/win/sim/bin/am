@@ -1,0 +1,2 @@
+#!/bin/bash
+S=/home/claude/win/sim/s; echo "am $*" >> $S/log; case "$*" in *com.rehan.cityhome/.Home*) [ -e $S/ver ] && touch $S/up/com.rehan.cityhome; [ -e $S/deaf ] || { cat $S/data/setup.txt >> $S/notes; rm -f $S/data/setup.txt; };; esac; echo Starting

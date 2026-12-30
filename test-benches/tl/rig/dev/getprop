@@ -1,0 +1,2 @@
+#!/bin/bash
+if [ "$1" = ro.product.model ]; then echo A133; else printf '[sys.usb.config]: [adb]\n[persist.sys.tw.link]: [3]\n[ro.x]: [y]\n'; fi

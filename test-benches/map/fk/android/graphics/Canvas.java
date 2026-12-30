@@ -1,0 +1,1 @@
+package android.graphics;public class Canvas{public Canvas(Bitmap b){}public void drawRoundRect(RectF r,float a,float b,Paint p){}public void drawText(String s,float x,float y,Paint p){}public void drawPath(Path q,Paint p){}}

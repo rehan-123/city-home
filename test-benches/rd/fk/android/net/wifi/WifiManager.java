@@ -1,0 +1,1 @@
+package android.net.wifi;public class WifiManager{public static WifiManager I=new WifiManager();public boolean on=true;public int offs;public boolean isWifiEnabled(){return on;}public boolean setWifiEnabled(boolean b){if(!b&&on)offs++;on=b;return true;}}

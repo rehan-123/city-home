@@ -1,0 +1,1 @@
+package com.rehan.cityhome;import java.util.*;class Log2{static java.io.File dir(Object o){return new java.io.File("/tmp/rdfiles");}static List<String> l=Collections.synchronizedList(new ArrayList<String>());static void add(Object o,String s){l.add(s);}}

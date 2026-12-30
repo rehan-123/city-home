@@ -1,0 +1,2 @@
+package android.media;
+public class MediaExtractor{int i;public void setDataSource(java.io.FileDescriptor f,long a,long b){}public void selectTrack(int t){}public MediaFormat getTrackFormat(int t){return new MediaFormat();}public int readSampleData(java.nio.ByteBuffer b,int o){if(i>=280)return -1;b.clear();b.putInt(i);b.position(0);b.limit(4);return 4;}public boolean advance(){i++;return i<280;}public void release(){}}

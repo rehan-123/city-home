@@ -1,0 +1,2 @@
+package com.rehan.cityhome;import java.nio.file.*;
+class Cc{boolean hide=true;boolean hiding(){return hide;}static Ui.Row r(String id,int t,String n,String s){return new Ui.Row(id,t,n,s);}static String gb(long b){return String.format("%.1f GB",b/1073741824.0);}static String prop(String k){try{return new String(Files.readAllBytes(Paths.get("/tmp/rdprop/"+k))).trim();}catch(Exception e){return "";}}}

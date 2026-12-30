@@ -1,0 +1,2 @@
+package android.media;
+public class MediaFormat{public static final String KEY_FRAME_RATE="r",KEY_MAX_INPUT_SIZE="m";public static MediaFormat createVideoFormat(String t,int w,int h){if(w!=1280||h!=720)throw new RuntimeException("size");return new MediaFormat();}public void setByteBuffer(String k,java.nio.ByteBuffer b){if(b.remaining()!=(k.equals("csd-0")?7:5))throw new RuntimeException("setup");}public void setInteger(String k,int v){}}

@@ -1,0 +1,34 @@
+package com.rehan.cityhome;import java.io.*;import java.nio.file.*;import java.util.*;
+public class ReadyTest{static int bad=0,n=0;static void ok(boolean b,String s){n++;if(!b){bad++;System.out.println("FAIL "+s);}}
+ static void prop(String k,String v)throws Exception{Files.write(Paths.get("/tmp/rdprop/"+k),v.getBytes());}static void sh(String c)throws Exception{new ProcessBuilder("bash","-c",c).inheritIO().start().waitFor();}
+ static String st()throws Exception{return new String(Files.readAllBytes(Paths.get("/tmp/rd.json")));}
+ static String wait(Home h,int s)throws Exception{int k=Home.said.size();for(int i=0;i<s*20&&(Ready.busy||Home.said.size()==k);i++)Thread.sleep(50);return Home.said.isEmpty()?"":Home.said.get(Home.said.size()-1);}
+ static Ui.Row row(List<Ui.Row> l,String id){for(Ui.Row r:l)if(r.id.equals(id))return r;return null;}
+ static void fresh(String j)throws Exception{sh("pkill -f 'adbd.py [5]555'; rm -rf /tmp/rdprop /tmp/rdfiles; mkdir -p /tmp/rdprop /tmp/rdfiles; cd /home/claude/adbt && python3 state.py /tmp/rd.json '"+j+"'");}
+ public static void main(String[] z)throws Exception{
+  // the stereo as it may be now: sharing on, factory home, every app on, port closed
+  fresh("{}");prop("persist.tw.ipheth","1");prop("persist.sys.zlink.cp.wired.disa","1");Home h=new Home();Ready r=new Ready(h);
+  List<Ui.Row> l=r.page();ok(l.size()==8,"eight rows");for(Ui.Row q:l)System.out.println("   "+q.type+" "+q.title+" | "+q.sub+" | "+q.value+(q.type==1?q.on?" ON":" OFF":""));ok(row(l,"doall").value.equals("5 to do"),"to do "+row(l,"doall").value);ok(row(l,"keepusb").sub.contains("blocks"),"says it's on");
+  for(Ui.Row q:r.apps())System.out.println("      "+q.type+" "+q.title+" | "+q.sub+" | "+q.value+(q.type==1?q.on?" ON":" OFF":""));
+  // first start does the USB part by itself, and wakes TLink
+  r.start();for(int i=0;i<160&&android.content.Context.sent.size()<2;i++)Thread.sleep(50);ok(!Ready.shared(),"sharing off by itself");ok(android.content.Context.sent.contains("com.zjinnova.zlink com.zjinnova.zlink.action.USB_IDLE "),"TLink told: "+android.content.Context.sent);ok(android.content.Context.sent.contains("com.zjinnova.zlink com.zjinnova.zlink command=ACTION_ENTER"),"TLink woken");ok(android.net.wifi.WifiManager.I.offs==0,"Wi-Fi left alone until asked");ok(st().contains("\"log\": []"),"nothing else touched");
+  // one tap
+  Home.said.clear();h.pf.edit().putInt("open",1).apply();ok(r.act("doall"),"tap");String e=wait(h,40);System.out.println("   said: "+Home.said);ok(e.equals("All done. Restart the stereo once"),"ends well: "+e);ok(row(r.page(),"doall").value.equals("All done"),"page says done");ok(row(r.page(),"extras").value.equals("6 of 8 off"),"six apps off: "+row(r.page(),"extras").value);ok(h.pf.getStringSet("off_apps",null).size()==8,"remembers eight packages");ok(st().contains("com.rehan.cityhome/.Home"),"home");ok(h.pf.getInt("open",0)==2,"opens Android Auto");ok(!Adb.up(5555),"door closed again");ok(Cc.prop("service.adb.tcp.port").equals("0"),"port off");ok(h.loaded>0,"app list read again");
+  // a new start: the factory turns Wi-Fi on late, and it goes off. The driver turning it on later is respected
+  android.net.wifi.WifiManager w=android.net.wifi.WifiManager.I;w.on=false;w.offs=0;r.start();Thread.sleep(250);w.on=true;Thread.sleep(250);ok(!w.on&&w.offs==1,"late Wi-Fi goes off");w.on=true;r.wifiMine=true;Thread.sleep(1500);ok(w.on,"the driver's own switch wins");w.on=true;w.offs=0;r.start();for(int i=0;i<60;i++){Thread.sleep(40);w.on=true;}ok(w.offs<=2,"never fights over it: "+w.offs);
+  // one app back on, then everything back
+  Home.said.clear();r.act("x_print");e=wait(h,30);ok(e.equals("Printing is on again")&&st().contains("\"com.android.printspooler\": true"),"one back: "+e);Home.said.clear();r.act("x_nfc");e=wait(h,30);ok(e.equals("NFC is off"),"one more off: "+e);
+  Home.said.clear();r.act("unset");e=wait(h,30);ok(e.equals("Everything is back as it was"),"all back: "+e);ok(!st().contains(": false,\n  \"com"),"every app on");ok(h.pf.getInt("open",0)==1&&!h.pf.getBoolean("wifi1st",true),"start-up as before");ok(h.pf.getStringSet("off_apps",null).isEmpty(),"nothing left to undo");
+  // the Mac was using the port: it stays open
+  fresh("{}");sh("/system/bin/setprop service.adb.tcp.port 5555; /system/bin/setprop ctl.restart adbd; sleep 1");Home.said.clear();r.act("doall");e=wait(h,40);ok(e.startsWith("All done"),"with the port open: "+e);ok(Adb.up(5555),"left open for the Mac");
+  // Allow is never tapped (short wait here), USB debugging off, and a door that won't open
+  fresh("{}");android.provider.Settings.Global.adb=0;Home.said.clear();r.act("doall");e=wait(h,20);ok(e.contains("USB debugging"),"debugging off: "+e);android.provider.Settings.Global.adb=1;
+  sh("touch /tmp/rdprop/stuck");Home.said.clear();r.act("doall");e=wait(h,30);ok(e.contains("adbon"),"door stuck: "+e);ok(!Ready.busy,"not stuck itself");
+  // sharing that refuses to go off
+  fresh("{\"secure\":false}");prop("persist.tw.ipheth","1");sh("touch /tmp/rdprop/locked");Home.said.clear();r.act("doall");e=wait(h,30);ok(e.contains("still on"),"says so honestly: "+e);
+  // the laptop's note: used once, junk ignored, Wi-Fi left alone while the laptop needs it
+  Home g=new Home();Ready k=new Ready(g);android.net.wifi.WifiManager.I.on=true;android.net.wifi.WifiManager.I.offs=0;ok(!k.told(),"laptop: no note");k.start();Files.write(Paths.get("/tmp/rdfiles/setup.txt"),"go 1767\noff com.android.printspooler\noff com.tw.service\n".getBytes());ok(k.told(),"laptop: note read");ok(g.pf.getBoolean("wifi1st",false)&&g.pf.getInt("open",0)==2,"laptop: start-up set");ok(g.pf.getStringSet("off_apps",null).equals(new HashSet<String>(Arrays.asList("com.android.printspooler"))),"laptop: only listed apps "+g.pf.getStringSet("off_apps",null));Thread.sleep(1500);ok(android.net.wifi.WifiManager.I.offs==0,"laptop: Wi-Fi stays on now");
+  Files.write(Paths.get("/tmp/rdfiles/setup.txt"),"go 1767\n".getBytes());ok(!k.told(),"laptop: same note twice is ignored");Files.write(Paths.get("/tmp/rdfiles/setup.txt"),"rubbish; rm 5\n".getBytes());ok(!k.told(),"laptop: rubbish ignored");k.start();Thread.sleep(400);ok(android.net.wifi.WifiManager.I.offs==1,"laptop: Wi-Fi off at the next start");
+  Files.write(Paths.get("/tmp/rdfiles/setup.txt"),"back 1800\noff com.android.printspooler\n".getBytes());ok(k.told()&&!g.pf.getBoolean("wifi1st",true)&&g.pf.getInt("open",9)==0&&g.pf.getStringSet("off_apps",null).isEmpty(),"laptop: undo");
+  Begin b=new Begin();ok(b.car(1000),"start");ok(!b.car(3000),"cranking is one start");ok(b.take(9000),"opens once");ok(!b.take(9500),"only once");ok(!b.take(400000),"not when coming back later");ok(b.car(500000)&&!b.take(700000),"not long after a start");ok(b.car(900000)&&b.take(905000),"next start");
+  sh("pkill -f 'adbd.py [5]555'");System.out.println((bad==0?"ALL OK ":"BAD "+bad+" of ")+n);System.exit(bad);}}

@@ -1,0 +1,5 @@
+#!/bin/bash
+P=/tmp/rdprop; mkdir -p $P
+if [ "$1" = ctl.restart ]; then pkill -f 'adbd.py [5]555'; sleep .2; [ -e $P/stuck ] && exit; [ "$(cat $P/service.adb.tcp.port 2>/dev/null)" = 5555 ] && (cd /home/claude/adbt; setsid python3 adbd.py 5555 /tmp/rd.json >>/tmp/rdadbd.log 2>&1 &); exit; fi
+[ -e $P/locked ] && [[ $1 == persist* ]] && exit 1
+printf %s "$2" > "$P/$1"

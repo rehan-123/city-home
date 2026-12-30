@@ -1,0 +1,4 @@
+import com.rehan.cityhome.*;import java.awt.image.*;import java.awt.*;import java.io.*;import javax.imageio.ImageIO;
+public class MetalTest{public static void main(String[] a)throws Exception{int n=132;BufferedImage s=ImageIO.read(new File(a[0])),t=ImageIO.read(new File("icons/t_tile_k.jpg"));int c=s.getWidth()/192;int[] tl=t.getRGB(0,0,n,n,null,0,n);BufferedImage o=new BufferedImage(c*n,n*2,1);Graphics2D g=o.createGraphics();
+  for(int i=0;i<c;i++){BufferedImage b=new BufferedImage(n,n,2);Graphics2D q=b.createGraphics();q.setRenderingHint(RenderingHints.KEY_INTERPOLATION,RenderingHints.VALUE_INTERPOLATION_BICUBIC);q.drawImage(s,0,0,n,n,i*192,0,i*192+192,192,null);g.drawImage(b,i*n,0,null);int[] r=Metal.make(b.getRGB(0,0,n,n,null,0,n),n,tl);o.setRGB(i*n,n,n,n,r,0,n);}
+  ImageIO.write(o,"png",new File("out/metal.png"));}}

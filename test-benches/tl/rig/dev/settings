@@ -1,0 +1,3 @@
+#!/bin/bash
+W=/home/claude/tl/rig; echo "settings $*" >> $W/log
+case "$1 $3" in "get policy_control") cat $W/policy 2>/dev/null || echo null;; "delete policy_control") mv $W/policy $W/policy.was; echo "Deleted 1 rows";; "get "*) echo null;; esac

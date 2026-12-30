@@ -1,0 +1,2 @@
+#!/bin/bash
+S=/home/claude/win/sim/s; case $1 in get) cat $S/policy 2>/dev/null || echo null;; delete) rm -f $S/policy; echo "Deleted 1 rows";; esac

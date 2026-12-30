@@ -1,0 +1,6 @@
+#!/bin/bash
+S=/home/claude/win/sim/s; echo "pm $*" >> $S/log
+case "$1 $2" in "list packages") shift 2; d=; [ "$1" = -d ] && { d=1; shift; }; for f in $S/pk/*$1*; do [ -e "$f" ] || continue; p=${f##*/}; [ -n "$d" ] && [ "$(cat $f)" = on ] && continue; echo "package:$p"; done;;
+"path "*) [ -e $S/ver ] && echo "package:/data/app/com.rehan.cityhome-AbC_d1==/base.apk";;
+"disable-user "*) p=$4; [ -e $S/refuse.$p ] && { echo "Exception SecurityException" >&2; exit 1; }; echo off > $S/pk/$p; [ -e $S/breaks.$p ] && rm -f $S/up/$(cat $S/breaks.$p); echo "Package $p new state: disabled-user";;
+"enable "*) echo on > $S/pk/$2; [ -e $S/breaks.$2 ] && touch $S/up/$(cat $S/breaks.$2); echo "Package $2 new state: enabled";; "grant "*) ;; esac
