@@ -1,17 +1,17 @@
 #!/bin/bash
 # City Home 5.5.1 for the Soundfire (A133) stereo. Park the car first.
 # It finds the stereo by itself: run adbon in Termux on the stereo first, and join the same Wi-Fi.
-#   bash ~/stereo-backup/city-home.sh try       install it and open it once
-#   bash ~/stereo-backup/city-home.sh keep      make it the home screen
-#   bash ~/stereo-backup/city-home.sh allow     unlock Control Centre switches, one y/n at a time
-#   bash ~/stereo-backup/city-home.sh lock      take those permissions away again
-#   bash ~/stereo-backup/city-home.sh shot      save a screenshot, smoothness and ignition log for Claude
-#   bash ~/stereo-backup/city-home.sh check     only reads: what the reverse camera, TLink and memory were doing
-#   bash ~/stereo-backup/city-home.sh tlink     records what TLink does while you connect the phone (changes no settings)
-#   bash ~/stereo-backup/city-home.sh bootfilm  copy the start-up film for the factory Boot Animation app
-#   bash ~/stereo-backup/city-home.sh old       go back to version 4.1 (or: old 5.0.1, old 4.0, old 3.3, old 2.0)
-#   bash ~/stereo-backup/city-home.sh undo      put the factory home screen back
-#   bash ~/stereo-backup/city-home.sh remove    factory home back, and uninstall City Home
+#   bash city-home.sh try       install it and open it once
+#   bash city-home.sh keep      make it the home screen
+#   bash city-home.sh allow     unlock Control Centre switches, one y/n at a time
+#   bash city-home.sh lock      take those permissions away again
+#   bash city-home.sh shot      save a screenshot, smoothness and ignition log for Claude
+#   bash city-home.sh check     only reads: what the reverse camera, TLink and memory were doing
+#   bash city-home.sh tlink     records what TLink does while you connect the phone (changes no settings)
+#   bash city-home.sh bootfilm  copy the start-up film for the factory Boot Animation app
+#   bash city-home.sh old       go back to version 4.1 (or: old 5.0.1, old 4.0, old 3.3, old 2.0)
+#   bash city-home.sh undo      put the factory home screen back
+#   bash city-home.sh remove    factory home back, and uninstall City Home
 BASE="$(cd "$(dirname "$0")" && pwd)"
 PKG=com.rehan.cityhome; ME=$PKG/.Home; EARS=$PKG/$PKG.Ears
 FACTORY=com.dofun.variety/com.dofun.overseasvariety.Launcher

@@ -1,10 +1,10 @@
 #!/bin/bash
 # Reversible clean-up for the Soundfire (A133) stereo. Park the car first.
-#   bash ~/stereo-backup/stereo-tidy.sh list     show what could be switched off (changes nothing)
-#   bash ~/stereo-backup/stereo-tidy.sh 1        go through group 1, one y/n per app
-#   bash ~/stereo-backup/stereo-tidy.sh 2        group 2, same way (3 and 4 too)
-#   bash ~/stereo-backup/stereo-tidy.sh undo     switch everything back on
-#   bash ~/stereo-backup/stereo-tidy.sh undo com.example.app     just one app
+#   bash stereo-tidy.sh list     show what could be switched off (changes nothing)
+#   bash stereo-tidy.sh 1        go through group 1, one y/n per app
+#   bash stereo-tidy.sh 2        group 2, same way (3 and 4 too)
+#   bash stereo-tidy.sh undo     switch everything back on
+#   bash stereo-tidy.sh undo com.example.app     just one app
 # Apps are disabled, never deleted. A factory reset also brings them back.
 BASE="$(cd "$(dirname "$0")" && pwd)"; LOG="$BASE/tidy-log.txt"; OFF="$BASE/tidy-off.txt"
 ADB="$(command -v adb)" || { echo "STOPPED: adb not found"; exit 1; }

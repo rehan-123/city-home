@@ -1,15 +1,22 @@
 # signing keys: never commit these
 *.jks
 *.keystore
-*.p12
-*.pem
 
 # build output
 out/
-pkg/
 gen/
-cls_*/
+pkg/
+cls*/
 *.apk
 
+# made by the install scripts
+old/
+shots/
+bench/
+stereo-address.txt
+stereo-report.txt
+stereo-screen.png
+tidy-*.txt
+platform-tools/
+__pycache__/
 .DS_Store
-Thumbs.db

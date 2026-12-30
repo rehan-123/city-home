@@ -1,7 +1,7 @@
 #!/bin/bash
 # Speed check for the Soundfire (A133) stereo. Takes about 2 minutes, with the car parked and CarPlay disconnected.
-#   bash ~/stereo-backup/stereo-bench.sh before     run once before changing anything
-#   bash ~/stereo-backup/stereo-bench.sh after      run again later, and it prints the difference
+#   bash stereo-bench.sh before     run once before changing anything
+#   bash stereo-bench.sh after      run again later, and it prints the difference
 # It closes and reopens Settings, Maps and YouTube Music to time them, so music stops. No settings are changed.
 BASE="$(cd "$(dirname "$0")" && pwd)"; D="$BASE/bench"; mkdir -p "$D"
 ADB="$(command -v adb)" || { echo "STOPPED: adb not found"; exit 1; }
