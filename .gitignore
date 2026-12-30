@@ -20,3 +20,6 @@ tidy-*.txt
 platform-tools/
 __pycache__/
 .DS_Store
+*.p12
+*.pem
+Thumbs.db
